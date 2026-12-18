@@ -1,0 +1,41 @@
+# Secrets — NEVER commit. .env holds live OAuth, LLM and callback credentials.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Django
+*.sqlite3
+db.sqlite3
+/staticfiles/
+/media/
+
+# Runtime
+logs/
+*.log
+
+# The browser page used to exercise the API by hand. Local only: the README
+# documents curl against the container, and GET / answers with a pointer to
+# /healthz and the docs when this folder is absent rather than redirecting into
+# a 404. Recreate it from docs/api-walkthrough.md, or just use curl.
+ui/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

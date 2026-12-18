@@ -1,0 +1,51 @@
+# Secrets must never enter the build context: `COPY . .` would bake .env into a
+# layer, and `docker history` would then hand it to anyone with the image.
+# docker-compose.yml passes it in at runtime via env_file instead.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local virtualenv: Linux wheels are installed from requirements.txt inside the
+# image, so copying a Windows .venv in would be both useless and ~200 MB.
+.venv/
+venv/
+env/
+
+# Build/test leftovers
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+*.egg-info/
+db.sqlite3
+staticfiles/
+
+# Written to by the running container, mounted at runtime.
+logs/
+*.log
+
+# Not needed at runtime, and changing any of them should not bust the layer
+# cache for pip install.
+.git/
+.gitignore
+.dockerignore
+docs/
+README.md
+IMPLEMENTATION_NOTES.md
+tests/
+pytest.ini
+n8n/harness/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# A browser page used to exercise the API by hand is a local testing aid, not
+# part of the service. The backend serves no UI, so it must never reach the
+# image -- and if it did, nothing would route to it.
+ui/

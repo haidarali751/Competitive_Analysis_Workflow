@@ -1,0 +1,30 @@
+# --- Web framework -----------------------------------------------------------
+Django>=5.2,<6.0
+djangorestframework>=3.15,<4.0
+django-cors-headers>=4.6,<5.0
+
+# --- Database ----------------------------------------------------------------
+# psycopg 3 (not psycopg2): Django 5 prefers it, and it ships prebuilt wheels on
+# Windows, so there is no libpq/compiler step on the host.
+psycopg[binary]>=3.2,<4.0
+
+# --- Auth & security ---------------------------------------------------------
+# Argon2id used directly rather than through Django's hasher chain, so
+# check_needs_rehash and the enumeration-parity dummy verify port cleanly.
+argon2-cffi>=23.1,<26.0
+joserfc>=1.2,<2.0
+cryptography>=44.0,<48.0
+
+# --- HTTP out (n8n, Google OAuth, Gmail, Tavily) ------------------------------
+httpx>=0.28,<1.0
+
+# --- Report rendering (JSON -> HTML -> PDF), all in-process -------------------
+# Pure-python / prebuilt wheels only: no compiler, no GTK, no headless Chrome.
+xhtml2pdf>=0.2.29,<0.3
+
+# --- Server ------------------------------------------------------------------
+uvicorn[standard]>=0.32,<1.0
+
+# --- Testing -----------------------------------------------------------------
+pytest>=8.3,<9.0
+pytest-django>=4.9,<5.0
